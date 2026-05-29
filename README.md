@@ -37,7 +37,7 @@ O sistema adapta sua interface e permissões de acordo com o papel do usuário l
 - [x] **Módulo 2: Estrutura do Banco de Dados (Core)**
   - Modelagem das tabelas de Ordens de Serviço (`WorkOrder`) e Comentários (`TicketComment`).
   - Relacionamentos complexos e chaves estrangeiras amarradas às regras de negócio.
-- [ ] **Módulo 3: Interface do Usuário (Views & Templates)** *(Próximo Passo)*
+- [x] **Módulo 3: Interface do Usuário (Views & Templates)**
   - Implementação de telas de Login, Painel do Cliente e Abertura de Chamados com Tailwind CSS.
 - [ ] **Módulo 4: Painel do Técnico & Histórico**
 - [ ] **Módulo 5: Inteligência Analítica (Métricas e SLA)**

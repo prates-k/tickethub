@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>OS #{{ ticket.id }} - TicketHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-neutral-950 text-neutral-100 font-sans min-h-screen">
+    <nav class="bg-neutral-900 p-4 border-b border-neutral-800 flex justify-between items-center">
+        <h1 class="text-xl font-black tracking-tight text-indigo-500">TicketHub <span class="text-xs font-normal text-neutral-400">| Atendimento</span></h1>
+        <a href="{% url 'home' %}" class="text-xs bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 py-1.5 px-4 rounded-md transition">Voltar ao Painel</a>
+    </nav>
+
+    <div class="max-w-5xl mx-auto mt-10 p-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="md:col-span-1 space-y-4">
+            <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800 shadow-xl">
+                <span class="text-xs font-mono text-indigo-400">Ordem de Serviço #{{ ticket.id }}</span>
+                <h2 class="text-xl font-bold text-white mt-1 mb-4">{{ ticket.title }}</h2>
+                
+                <div class="space-y-3 text-sm">
+                    <div>
+                        <span class="block text-neutral-500 text-xs uppercase font-bold">Status</span>
+                        <span class="text-neutral-200 font-medium">{{ ticket.get_status_display }}</span>
+                    </div>
+                    <div>
+                        <span class="block text-neutral-500 text-xs uppercase font-bold">Prioridade</span>
+                        <span class="px-2 py-0.5 rounded text-xs font-bold 
+                            {% if ticket.priority == 'HIGH' %} bg-red-950 text-red-400 
+                            {% elif ticket.priority == 'MEDIUM' %} bg-yellow-950 text-yellow-400 
+                            {% else %} bg-green-950 text-green-400 {% endif %}">
+                            {{ ticket.get_priority_display }}
+                        </span>
+                    </div>
+                    <div>
+                        <span class="block text-neutral-500 text-xs uppercase font-bold">Cliente</span>
+                        <span class="text-neutral-300">👤 {{ ticket.client.username }}</span>
+                    </div>
+                    <div>
+                        <span class="block text-neutral-500 text-xs uppercase font-bold">Técnico Atribuído</span>
+                        <span class="text-neutral-300">
+                            {% if ticket.technician %} 👤 {{ ticket.technician.username }} {% else %} <span class="text-neutral-600 italic">Ninguém assumiu</span> {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800 shadow-xl">
+                <span class="block text-neutral-500 text-xs uppercase font-bold mb-2">Descrição Original</span>
+                <p class="text-sm text-neutral-300 whitespace-pre-wrap bg-neutral-950 p-3 rounded-lg border border-neutral-800/60">{{ ticket.description }}</p>
+            </div>
+        </div>
+
+        <div class="md:col-span-2 bg-neutral-900 rounded-xl border border-neutral-800 shadow-xl flex flex-col h-[600px]">
+            <div class="p-4 border-b border-neutral-800 bg-neutral-900/50">
+                <h3 class="font-bold text-white">Histórico de Interações</h3>
+            </div>
+            
+            <div class="flex-1 p-4 overflow-y-auto space-y-4 bg-neutral-950/40">
+                {% for comment in comments %}
+                <div class="p-3.5 rounded-xl border border-neutral-800 max-w-[85%] 
+                    {% if comment.user.role == 'TECH' or comment.user.is_staff %} bg-indigo-950/20 border-indigo-900/30 ml-auto {% else %} bg-neutral-900 mr-auto {% endif %}">
+                    <div class="flex items-center justify-between space-x-4 mb-1">
+                        <span class="text-xs font-bold {% if comment.user.role == 'TECH' %} text-indigo-400 {% else %} text-neutral-300 {% endif %}">
+                            {{ comment.user.username }} ({% if comment.user.role == 'TECH' %}Suporte{% else %}Cliente{% endif %})
+                        </span>
+                        <span class="text-[10px] text-neutral-500">{{ comment.created_at|date:"d/m H:i" }}</span>
+                    </div>
+                    <p class="text-sm text-neutral-200">{{ comment.content }}</p>
+                </div>
+                {% empty %}
+                <div class="text-center text-neutral-600 text-sm py-20">Nenhuma mensagem trocada neste chamado ainda.</div>
+                {% endfor %}
+            </div>
+
+            <div class="p-4 border-t border-neutral-800 bg-neutral-900">
+                <form method="POST" class="flex space-x-2">
+                    {% csrf_token %}
+                    <input type="text" name="content" placeholder="Digite uma atualização ou parecer técnico..." class="flex-1 p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-sm text-white focus:outline-none focus:border-indigo-500 transition" required>
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold px-5 rounded-lg transition shadow-lg shadow-indigo-600/10">
+                        Enviar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -34,6 +34,7 @@
                         <th class="p-4">Status</th>
                         <th class="p-4">Técnico</th>
                         <th class="p-4">Data de Abertura</th>
+                        <th class="p-4 text-center">Ações</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-neutral-800">
@@ -61,10 +62,21 @@
                             {% endif %}
                         </td>
                         <td class="p-4 text-sm text-neutral-400">{{ order.created_at|date:"d/m/Y H:i" }}</td>
+                        <td class="p-4 text-center">
+                            {% if order.status == 'PENDING' %}
+                                <a href="{% url 'assume_ticket' order.id %}" class="text-xs bg-indigo-600 hover:bg-indigo-700 font-bold py-1.5 px-3 rounded shadow transition inline-block">
+                                    Assumir Chamado
+                                </a>
+                            {% else %}
+                                <a href="{% url 'ticket_detail' order.id %}" class="text-xs bg-neutral-800 hover:bg-neutral-700 text-neutral-300 py-1.5 px-3 rounded border border-neutral-700 transition inline-block">
+                                    Ver Detalhes
+                                </a>
+                            {% endif %}
+                        </td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="7" class="p-12 text-center text-neutral-500 text-sm">Fila vazia! Nenhuma ordem de serviço pendente no momento.</td>
+                        <td colspan="8" class="p-12 text-center text-neutral-500 text-sm">Fila vazia! Nenhuma ordem de serviço pendente no momento.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
