@@ -37,13 +37,18 @@
                         <th class="p-4">Prioridade</th>
                         <th class="p-4">Status</th>
                         <th class="p-4">Aberto em</th>
+                        <th class="p-4 text-center">Ações</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-neutral-800">
                     {% for order in orders %}
                     <tr class="hover:bg-neutral-800/30 transition">
                         <td class="p-4 text-indigo-400 font-mono text-sm">#{{ order.id }}</td>
-                        <td class="p-4 font-medium text-white">{{ order.title }}</td>
+                        <td class="p-4 font-medium text-white">
+                            <a href="{% url 'ticket_detail' order.id %}" class="hover:text-indigo-400 transition">
+                                {{ order.title }}
+                            </a>
+                        </td>
                         <td class="p-4">
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold 
                                 {% if order.priority == 'HIGH' %} bg-red-950/80 text-red-400 border border-red-900/50 
@@ -56,10 +61,15 @@
                             <span class="text-sm text-neutral-300">{{ order.get_status_display }}</span>
                         </td>
                         <td class="p-4 text-sm text-neutral-400">{{ order.created_at|date:"d/m/Y H:i" }}</td>
+                        <td class="p-4 text-center">
+                            <a href="{% url 'ticket_detail' order.id %}" class="text-xs bg-neutral-800 hover:bg-neutral-700 text-neutral-300 py-1.5 px-3 rounded border border-neutral-700 transition inline-block">
+                                Interagir / Ver
+                            </a>
+                        </td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="5" class="p-12 text-center text-neutral-500 text-sm">Nenhuma ordem de serviço registrada até o momento.</td>
+                        <td colspan="6" class="p-12 text-center text-neutral-500 text-sm">Nenhuma ordem de serviço registrada até o momento.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
