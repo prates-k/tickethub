@@ -1,0 +1,22 @@
+# Ambientes Virtuais (Isolamento do Python)
+venv/
+.venv/
+env/
+
+# Banco de Dados Local (Dados de teste não devem ir para o GitHub)
+*.sqlite3
+
+# Caches do Python e Django
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Configurações do VS Code ou outros editores
+.vscode/
+.idea/
+
+# Arquivos do sistema operacional
+Thumbs.db
+.DS_Store
