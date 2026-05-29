@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Abrir Novo Chamado - TicketHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-neutral-950 text-neutral-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-neutral-900 p-8 rounded-xl shadow-2xl w-full max-w-lg border border-neutral-800">
+        <h2 class="text-2xl font-bold tracking-tight mb-1 text-white">Abrir Chamado de Suporte</h2>
+        <p class="text-sm text-neutral-400 mb-6">Forneça os detalhes para o time de suporte técnico.</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label class="block text-neutral-400 text-xs font-bold uppercase tracking-wider mb-2">Título / Resumo da O.S.</label>
+                <input type="text" name="title" placeholder="Ex: Lentidão na sincronização de notas fiscais" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-800 text-white focus:outline-none focus:border-indigo-500 transition" required>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-neutral-400 text-xs font-bold uppercase tracking-wider mb-2">Criticidade / Prioridade</label>
+                <select name="priority" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-800 text-white focus:outline-none focus:border-indigo-500 transition">
+                    <option value="LOW">Baixa (Dúvidas ou ajustes estéticos)</option>
+                    <option value="MEDIUM" selected>Média (Falha parcial em recurso secundário)</option>
+                    <option value="HIGH">Alta (Sistema parado / Impedimento operacional)</option>
+                </select>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-neutral-400 text-xs font-bold uppercase tracking-wider mb-2">Descrição Detalhada do Problema</label>
+                <textarea name="description" rows="5" placeholder="Descreva de forma clara os sintomas ou o passo a passo para reproduzir o erro..." class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-800 text-white focus:outline-none focus:border-indigo-500 transition" required></textarea>
+            </div>
+
+            <div class="flex space-x-3">
+                <button type="submit" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition shadow-lg shadow-indigo-600/20">
+                    Enviar para Triagem
+                </button>
+                <a href="{% url 'client_dashboard' %}" class="bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 font-bold py-3 px-4 rounded-lg transition text-center w-28">
+                    Voltar
+                </a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
