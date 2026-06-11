@@ -13,4 +13,5 @@ urlpatterns = [
     
     path('chamado/<int:pk>/', views.ticket_detail, name='ticket_detail'),
     path('chamado/<int:pk>/assumir/', views.assume_ticket, name='assume_ticket'),
+    path('chamado/<int:pk>/concluir/', views.close_ticket, name='close_ticket'),
 ]

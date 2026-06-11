@@ -34,6 +34,13 @@ class WorkOrder(models.Model):
     priority = models.CharField(max_length=10, choices=PRIORITY_CHOICES, default='MEDIUM', verbose_name="Prioridade")
     status = models.CharField(max_length=15, choices=STATUS_CHOICES, default='PENDING', verbose_name="Status")
     
+    @property
+    def duration_in_minutes(self):
+        if self.closed_at and self.created_at:
+            delta = self.closed_at - self.created_at
+            return round(delta.total_seconds() / 60)
+        return None
+    
     client = models.ForeignKey(
         CustomUser, 
         on_delete=models.CASCADE, 
@@ -54,6 +61,7 @@ class WorkOrder(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Aberto em")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Atualizado em")
+    closed_at = models.DateTimeField(null=True, blank=True, verbose_name="Concluído em")
 
     def __str__(self):
         return f"OS #{self.id} - {self.title} [{self.get_status_display()}]"

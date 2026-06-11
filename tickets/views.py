@@ -1,3 +1,4 @@
+from django.utils import timezone
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .models import WorkOrder, TicketComment
@@ -22,7 +23,29 @@ def tech_dashboard(request):
         return redirect('client_dashboard')
         
     orders = WorkOrder.objects.all().order_by('-priority', '-created_at')
-    return render(request, 'tickets/tech_dashboard.html', {'orders': orders})
+    
+    total_tickets = orders.count()
+    pending_tickets = orders.filter(status='PENDING').count()
+    in_progress_tickets = orders.filter(status='IN_PROGRESS').count()
+    done_tickets = orders.filter(status='DONE').count()
+    
+    closed_orders = orders.filter(status='DONE')
+    total_minutes = 0
+    for order in closed_orders:
+        if order.duration_in_minutes:
+            total_minutes += order.duration_in_minutes
+            
+    avg_sla = round(total_minutes / closed_orders.count()) if closed_orders.count() > 0 else 0
+    
+    context = {
+        'orders': orders,
+        'total_tickets': total_tickets,
+        'pending_tickets': pending_tickets,
+        'in_progress_tickets': in_progress_tickets,
+        'done_tickets': done_tickets,
+        'avg_sla': avg_sla
+    }
+    return render(request, 'tickets/tech_dashboard.html', context)
 
 @login_required
 def create_ticket(request):
@@ -43,6 +66,18 @@ def create_ticket(request):
         return redirect('client_dashboard')
         
     return render(request, 'tickets/create_ticket.html')
+
+@login_required
+def close_ticket(request, pk):
+    if request.user.role == 'CLIENT' and not request.user.is_staff:
+        return redirect('client_dashboard')
+        
+    ticket = get_object_or_404(WorkOrder, pk=pk)
+    ticket.status = 'DONE'
+    ticket.closed_at = timezone.now()
+    ticket.save()
+    
+    return redirect('tech_dashboard')
 
 @login_required
 def assume_ticket(request, pk):
@@ -79,3 +114,4 @@ def ticket_detail(request, pk):
         'ticket': ticket,
         'comments': comments
     })
+
