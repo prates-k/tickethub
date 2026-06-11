@@ -43,15 +43,3 @@ O sistema adapta sua interface e permissões de acordo com o papel do usuário l
 - [ ] **Módulo 5: Inteligência Analítica (Métricas e SLA)**
 
 ---
-
-## ⚙️ Como Rodar o Projeto Localmente
-
-### Pré-requisitos
-* Python 3.10 ou superior instalado.
-
-### Passo a Passo
-
-1. **Clone o repositório:**
-   ```bash
-   git clone [https://github.com/seu-usuario/ticket-hub.git](https://github.com/seu-usuario/ticket-hub.git)
-   cd ticket-hub
